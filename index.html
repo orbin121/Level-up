@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Turn everyday progress into a game. Build habits, complete quests, earn XP and level up.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>LEVEL UP — Your life, your game</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>LEVEL<span class="accent">UP</span><small>YOUR LIFE, YOUR GAME</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>◈</span> Overview</button>
+      <button class="nav-item" data-view="quests"><span>✦</span> Quests <b id="navQuestCount">0</b></button>
+      <button class="nav-item" data-view="skills"><span>⌁</span> Skill tree</button>
+      <button class="nav-item" data-view="achievements"><span>♜</span> Achievements</button>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">U</div><div><strong>PLAYER ONE</strong><small>Rookie adventurer</small></div></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings & backup</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="todayLabel">YOUR PERSONAL PROGRESSION SYSTEM</div><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="live-dot"></span><span class="top-status">SYSTEM ONLINE</span><button class="icon-btn" id="quickAdd" title="Add a quest">＋</button></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow">WELCOME BACK, PLAYER</div><h2>Small steps.<br><span class="gradient-text">Massive upgrades.</span></h2><p>Your next level is built by what you do today. Pick a quest and make progress.</p><button class="primary-btn" data-go="quests">View daily quests <span>↗</span></button></div>
+          <div class="hero-orb"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-core"><span>LVL</span><strong id="heroLevel">1</strong></div><div class="orb-caption">KEEP EVOLVING</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>TOTAL EXPERIENCE</span><span class="stat-icon purple">✦</span></div><strong id="totalXp">0 <small>XP</small></strong><div class="stat-foot">Lifetime earned</div></article>
+          <article class="stat-card"><div class="stat-top"><span>CURRENT LEVEL</span><span class="stat-icon blue">↗</span></div><strong id="levelStat">1</strong><div class="stat-foot" id="levelName">Rookie</div></article>
+          <article class="stat-card"><div class="stat-top"><span>QUESTS COMPLETED</span><span class="stat-icon green">✓</span></div><strong id="completedStat">0</strong><div class="stat-foot">Every win counts</div></article>
+          <article class="stat-card"><div class="stat-top"><span>ACTIVE SKILLS</span><span class="stat-icon orange">⌁</span></div><strong id="skillsStat">0</strong><div class="stat-foot">Skills in your tree</div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel progress-panel"><div class="panel-heading"><div><div class="eyebrow">PLAYER PROFILE</div><h3>Level progression</h3></div><span class="pill" id="nextLevelPill">NEXT: LVL 2</span></div><div class="level-line"><span id="currentLevelLabel">LEVEL 1</span><span id="xpProgressText">0 / 100 XP</span></div><div class="progress-track"><div class="progress-fill" id="xpProgress"></div></div><p class="muted" id="xpHint">Earn 100 XP to reach the next level.</p><div class="profile-bottom"><div><small>PLAYER RANK</small><strong id="rankName">ROOKIE</strong></div><div><small>XP TO NEXT LEVEL</small><strong id="xpRemaining">100 XP</strong></div></div></section>
+          <section class="panel focus-panel"><div class="panel-heading"><div><div class="eyebrow">DAILY FOCUS</div><h3>Today's momentum</h3></div><span class="focus-symbol">✧</span></div><div class="focus-number"><strong id="todayDone">0</strong><span>/ <b id="todayTotal">0</b> quests</span></div><div class="progress-track"><div class="progress-fill green-fill" id="todayProgress"></div></div><p class="muted">Consistency beats intensity. Keep showing up.</p><button class="text-btn" data-go="quests">Go to quests →</button></section>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR NEXT MOVES</div><h3>Active quests</h3></div><button class="text-btn" data-go="quests">All quests →</button></div>
+        <div class="quest-list" id="overviewQuests"></div>
+      </section>
+
+      <section class="view" id="view-quests">
+        <div class="page-intro"><div><div class="eyebrow">MAKE TODAY COUNT</div><h2>Your quests</h2><p class="muted">Turn intentions into completed missions. Each completed quest rewards XP.</p></div><button class="primary-btn" id="addQuestBtn">＋ New quest</button></div>
+        <div class="filter-row"><button class="filter active" data-filter="all">All quests</button><button class="filter" data-filter="active">Active</button><button class="filter" data-filter="done">Completed</button></div>
+        <div class="quest-list full-list" id="allQuests"></div>
+      </section>
+
+      <section class="view" id="view-skills">
+        <div class="page-intro"><div><div class="eyebrow">BUILD YOUR CHARACTER</div><h2>Skill tree</h2><p class="muted">Track the abilities you're developing in real life.</p></div><button class="primary-btn" id="addSkillBtn">＋ Add skill</button></div>
+        <div class="skill-grid" id="skillGrid"></div>
+      </section>
+
+      <section class="view" id="view-achievements">
+        <div class="page-intro"><div><div class="eyebrow">MILESTONES & MOMENTS</div><h2>Achievements</h2><p class="muted">A record of the progress you've earned.</p></div></div>
+        <div class="achievement-grid" id="achievementGrid"></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-intro"><div><div class="eyebrow">YOUR DATA, YOUR CONTROL</div><h2>Settings & backup</h2><p class="muted">Your progress is saved on this device in your browser.</p></div></div>
+        <div class="panel settings-panel"><h3>Data management</h3><p class="muted">Export a backup to move your progress to another device, or import a previous backup.</p><div class="settings-actions"><button class="primary-btn" id="exportBtn">↓ Export backup</button><label class="secondary-btn">↑ Import backup<input type="file" id="importFile" accept="application/json" hidden></label></div><div class="notice">This version stores data locally. Your progress does not automatically sync between your phone and laptop.</div><hr><h3>Reset progress</h3><p class="muted">Start over with a clean player profile. This cannot be undone unless you exported a backup.</p><button class="danger-btn" id="resetBtn">Reset all progress</button></div>
+      </section>
+
+      <footer>LEVEL UP <span>•</span> BUILT FOR PROGRESS, NOT PERFECTION</footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <button class="active" data-view="overview"><span>◈</span><small>Home</small></button><button data-view="quests"><span>✦</span><small>Quests</small></button><button data-view="skills"><span>⌁</span><small>Skills</small></button><button data-view="achievements"><span>♜</span><small>Awards</small></button><button data-view="settings"><span>⚙</span><small>More</small></button>
+  </nav>
+
+  <dialog id="questDialog"><form method="dialog" id="questForm" class="dialog-card"><button class="close-btn" value="cancel" aria-label="Close">×</button><div class="eyebrow">NEW MISSION</div><h2>Create a quest</h2><label>Quest name<input id="questName" maxlength="70" placeholder="e.g. Study Korean for 20 minutes" required></label><div class="form-row"><label>Category<select id="questCategory"><option>Learning</option><option>Health</option><option>University</option><option>Personal</option><option>Creative</option></select></label><label>XP reward<select id="questXp"><option value="10">10 XP · Easy</option><option value="20" selected>20 XP · Normal</option><option value="35">35 XP · Challenging</option><option value="50">50 XP · Boss quest</option></select></label></div><button class="primary-btn submit-btn" value="default">Create quest</button></form></dialog>
+
+  <dialog id="skillDialog"><form method="dialog" id="skillForm" class="dialog-card"><button class="close-btn" value="cancel" aria-label="Close">×</button><div class="eyebrow">NEW ABILITY</div><h2>Add a skill</h2><label>Skill name<input id="skillName" maxlength="40" placeholder="e.g. Korean speaking" required></label><label>Skill category<select id="skillCategory"><option>Learning</option><option>Fitness</option><option>Creative</option><option>Career</option><option>Personal</option></select></label><button class="primary-btn submit-btn" value="default">Add skill</button></form></dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

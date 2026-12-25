@@ -1,0 +1,18 @@
+{
+  "name": "LEVEL UP \u2014 Your Life, Your Game",
+  "short_name": "LEVEL UP",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d18",
+  "theme_color": "#090d18",
+  "description": "Turn everyday progress into a game.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
